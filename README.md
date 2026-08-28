@@ -478,6 +478,123 @@ To create a user for any role, do **both** steps:
 
 ## For Other Teams
 
+### Dev mode without Keycloak (SKIP_KC=true)
+
+If you want to develop your pages **without setting up Keycloak**, set `SKIP_KC=true` in `backend/.env` and restart the backend.
+
+In this mode:
+- No JWT tokens are needed
+- Send `X-Dev-Email: admin@acme.com` header with every API request
+- The backend looks up the user by email directly in MongoDB
+- `apiHeaders()` in the frontend handles this automatically once you are logged in
+
+**Login in SKIP_KC mode:**
+1. Open `http://localhost:5173`
+2. Select **Acme Corp**, enter `admin@acme.com` and **any password**
+3. You are in — no Keycloak required
+
+> **Never set SKIP_KC=true in production.** It bypasses all token validation.
+
+---
+
+### Team route and module reference
+
+Each team owns specific frontend routes and backend permission modules. Use these exact module names in `requirePermission()` calls and `requiredPermission` nav entries.
+
+| Team | Frontend paths | Permission modules |
+|---|---|---|
+| **Team 1** – Auth | `/users/list`, `/users/roles`, `/users/profile` | `users`, `roles` |
+| **Team 2** – Customers | `/customers/organizations`, `/customers/contacts`, `/customers/assets` | `customers`, `organizations`, `contacts`, `assets` |
+| **Team 3** – Tickets | `/tickets/all`, `/tickets/mine`, `/tickets/catalogue`, `/tickets/new` | `tickets`, `service_catalogue` |
+| **Team 4** – Queues | `/queues/list`, `/queues/views` | `queues`, `saved_views` |
+| **Team 5** – Messages | `/conversations` | `messages` |
+| **Team 6** – Workflow | `/workflow/rules`, `/workflow/sla` | `workflow`, `sla` |
+| **Team 7** – Notifications | `/notifications/inbox`, `/notifications/channels` | `notifications`, `channels` |
+| **Team 8** – Knowledge | `/knowledge-base/articles`, `/knowledge-base/canned` | `knowledge_base`, `canned_responses` |
+| **Team 9** – ITIL | `/incidents/list`, `/incidents/problems`, `/incidents/changes` | `incidents`, `problems`, `changes` |
+| **Team 10** – Reports | `/reports/dashboards`, `/reports/audit` | `reports`, `audit` |
+| **Team 11** – Config | `/config/general`, `/config/fields`, `/config/integrations` | `configuration`, `custom_fields`, `integrations` |
+
+---
+
+### How to register your pages in the nav
+
+Your team's routes are **already pre-registered** in `frontend/src/config/navigation.config.ts` as placeholders that render a "Coming Soon" screen. Replace the `placeholder(...)` call for your route with a real lazy import.
+
+**Example — Team 3 replacing the All Tickets placeholder:**
+
+```ts
+// Before (in navigation.config.ts):
+{
+  id: "tickets-all",
+  label: "All Tickets",
+  icon: "bi-ticket",
+  path: "/tickets/all",
+  teamOwner: 3,
+  element: placeholder(3, "Team 3 – Tickets", "All Tickets"),  // ← replace this
+  requiredPermission: { module: "tickets", action: "READ" },
+},
+
+// After:
+{
+  id: "tickets-all",
+  label: "All Tickets",
+  icon: "bi-ticket",
+  path: "/tickets/all",
+  teamOwner: 3,
+  element: lazy(() => import("../modules/team03-tickets/pages/AllTicketsPage")),  // ← your file
+  requiredPermission: { module: "tickets", action: "READ" },
+},
+```
+
+Put your page file at: `frontend/src/modules/team0X-<name>/pages/YourPage.tsx`
+
+> Do **not** change `id`, `path`, `teamOwner`, or `requiredPermission` — other teams depend on these.
+
+---
+
+### Shared TypeScript types
+
+All auth-related types are in `frontend/src/types/auth.types.ts`. **Do not redefine these in your own files** — import them directly.
+
+```ts
+import type { CurrentUser, Permission, PermissionAction, DataScope, UserStatus } from '../../types/auth.types';
+```
+
+| Type | Values |
+|---|---|
+| `UserStatus` | `"ACTIVE"` \| `"INACTIVE"` \| `"LOCKED"` \| `"INVITED"` |
+| `PermissionAction` | `"CREATE"` \| `"READ"` \| `"UPDATE"` \| `"DELETE"` \| `"EXPORT"` \| `"APPROVE"` |
+| `DataScope` | `"OWN"` \| `"TEAM"` \| `"DEPARTMENT"` \| `"ALL"` |
+
+`CurrentUser` shape (what `useAuth().currentUser` returns):
+
+```ts
+{
+  id: string                  // MongoDB _id
+  firstName: string
+  lastName: string
+  email: string
+  roleIds: string[]           // array of role _id strings
+  teamIds: string[]           // array of team _id strings
+  status: UserStatus
+  authenticationProvider: string
+  mfa: { enabled: boolean }
+  roles: Array<{              // populated role objects
+    name: string              // e.g. "Administrator"
+    code: string              // e.g. "ADMIN"
+    permissions: Array<{
+      module: string
+      actions: PermissionAction[]
+      dataScope: DataScope
+    }>
+  }>
+  avatarUrl?: string
+}
+```
+
+---
+
 ### How to use the Auth context
 
 Import `useAuth` in any page component:
@@ -498,47 +615,50 @@ const MyPage: React.FC = () => {
 };
 ```
 
-`apiHeaders()` automatically returns the right header:
-- `{ Authorization: "Bearer <jwt>" }` in production (SKIP_KC=false)
-- `{ X-Dev-Email: "user@acme.com" }` in dev bypass mode (SKIP_KC=true)
+`apiHeaders()` automatically returns the right header for whichever mode is active:
+- `{ Authorization: "Bearer <jwt>" }` — production (`SKIP_KC=false`)
+- `{ X-Dev-Email: "admin@acme.com" }` — dev bypass (`SKIP_KC=true`)
 
-### How to access the current user
+### How to read the current user
 
 ```tsx
 const { currentUser } = useAuth();
 
-currentUser.id           // MongoDB _id
-currentUser.email        // user's email
-currentUser.firstName    // first name
-currentUser.lastName     // last name
-currentUser.roles        // array of { name, code, permissions[] }
-currentUser.roleIds      // array of role IDs
-currentUser.status       // ACTIVE | INACTIVE | LOCKED | INVITED
-currentUser.mfa.enabled  // boolean
+currentUser.id                  // MongoDB _id
+currentUser.email               // user's email
+currentUser.firstName           // first name
+currentUser.lastName            // last name
+currentUser.roles[0].name       // e.g. "Administrator"
+currentUser.roles[0].code       // e.g. "ADMIN"
+currentUser.roles[0].permissions // array of { module, actions[], dataScope }
+currentUser.roleIds             // array of role ID strings
+currentUser.status              // "ACTIVE" | "INACTIVE" | "LOCKED" | "INVITED"
+currentUser.mfa.enabled         // boolean
 ```
-
-### How to register a new page in the nav
-
-Open `frontend/src/config/navigation.config.ts` and add your team's entry to the `navigationModules` array. Each team already has a placeholder — replace it with your real page component.
 
 ### Backend multi-tenancy
 
-Every MongoDB document has a `tenantId` field. The backend injects `req.tenantId` automatically from the authenticated user — you do not need to pass it manually in request bodies.
+Every MongoDB document has a `tenantId` field. The backend injects `req.tenantId` automatically from the authenticated user — **do not pass tenantId in request bodies**, it is always set server-side.
 
-### Protected route middleware
+Your controllers can read it as:
+```ts
+const tenantId = req.tenantId!;   // always present on authenticated routes
+```
 
-Use these in your route files:
+### Protect your backend routes
 
 ```ts
 import { authenticate } from '../middleware/auth';
 import { requirePermission, requireAnyRole } from '../middleware/rbac';
 
-// Require a specific permission
-router.get('/my-resource', authenticate, requirePermission('tickets', 'READ'), handler);
+// Only users with READ on 'tickets' module can access this
+router.get('/tickets', authenticate, requirePermission('tickets', 'READ'), listTickets);
 
-// Require any of the listed roles
-router.delete('/admin-only', authenticate, requireAnyRole(['ADMIN', 'SECURITY_ADMIN']), handler);
+// Only ADMIN or SECURITY_ADMIN roles
+router.delete('/tickets/:id', authenticate, requireAnyRole(['ADMIN', 'SECURITY_ADMIN']), deleteTicket);
 ```
+
+Available permission module names: see the **Team route and module reference** table above.
 
 ---
 
