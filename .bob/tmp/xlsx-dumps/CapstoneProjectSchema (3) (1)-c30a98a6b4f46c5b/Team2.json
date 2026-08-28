@@ -1,0 +1,794 @@
+{
+  "name": "Team2",
+  "headers": [
+    "Team 2 — Customers, Organizations, Contacts and Assets"
+  ],
+  "rows": [
+    [
+      "Organization model"
+    ],
+    [
+      "const organizationSchema = new Schema("
+    ],
+    [
+      "{"
+    ],
+    [
+      "...baseFields,"
+    ],
+    [
+      "organizationCode: {"
+    ],
+    [
+      "type: String,"
+    ],
+    [
+      "required: true,"
+    ],
+    [
+      "uppercase: true,"
+    ],
+    [
+      "},"
+    ],
+    [
+      "legalName: {"
+    ],
+    [
+      "type: String,"
+    ],
+    [
+      "required: true,"
+    ],
+    [
+      "},"
+    ],
+    [
+      "displayName: String,"
+    ],
+    [
+      "industry: String,"
+    ],
+    [
+      "customerTier: {"
+    ],
+    [
+      "type: String,"
+    ],
+    [
+      "enum: [\"STANDARD\", \"SILVER\", \"GOLD\", \"PLATINUM\"],"
+    ],
+    [
+      "default: \"STANDARD\","
+    ],
+    [
+      "},"
+    ],
+    [
+      "addresses: ["
+    ],
+    [
+      "{"
+    ],
+    [
+      "addressType: {"
+    ],
+    [
+      "type: String,"
+    ],
+    [
+      "enum: [\"REGISTERED\", \"BILLING\", \"SERVICE\"],"
+    ],
+    [
+      "},"
+    ],
+    [
+      "addressLine1: String,"
+    ],
+    [
+      "addressLine2: String,"
+    ],
+    [
+      "city: String,"
+    ],
+    [
+      "state: String,"
+    ],
+    [
+      "postalCode: String,"
+    ],
+    [
+      "country: String,"
+    ],
+    [
+      "},"
+    ],
+    [
+      "],"
+    ],
+    [
+      "accountManagerId: {"
+    ],
+    [
+      "type: Schema.Types.ObjectId,"
+    ],
+    [
+      "ref: \"User\","
+    ],
+    [
+      "},"
+    ],
+    [
+      "defaultServiceContractId: {"
+    ],
+    [
+      "type: Schema.Types.ObjectId,"
+    ],
+    [
+      "ref: \"ServiceContract\","
+    ],
+    [
+      "},"
+    ],
+    [
+      "status: {"
+    ],
+    [
+      "type: String,"
+    ],
+    [
+      "enum: [\"ACTIVE\", \"INACTIVE\", \"SUSPENDED\"],"
+    ],
+    [
+      "default: \"ACTIVE\","
+    ],
+    [
+      "},"
+    ],
+    [
+      "},"
+    ],
+    [
+      "baseSchemaOptions,"
+    ],
+    [
+      ");"
+    ],
+    [
+      "organizationSchema.index("
+    ],
+    [
+      "{"
+    ],
+    [
+      "tenantId: 1,"
+    ],
+    [
+      "organizationCode: 1,"
+    ],
+    [
+      "},"
+    ],
+    [
+      "{"
+    ],
+    [
+      "unique: true,"
+    ],
+    [
+      "},"
+    ],
+    [
+      ");"
+    ],
+    [
+      "export const OrganizationModel = model(\"Organization\", organizationSchema);"
+    ],
+    [
+      "Customer model"
+    ],
+    [
+      "const customerSchema = new Schema("
+    ],
+    [
+      "{"
+    ],
+    [
+      "...baseFields,"
+    ],
+    [
+      "customerNumber: {"
+    ],
+    [
+      "type: String,"
+    ],
+    [
+      "required: true,"
+    ],
+    [
+      "},"
+    ],
+    [
+      "organizationId: {"
+    ],
+    [
+      "type: Schema.Types.ObjectId,"
+    ],
+    [
+      "ref: \"Organization\","
+    ],
+    [
+      "},"
+    ],
+    [
+      "userId: {"
+    ],
+    [
+      "type: Schema.Types.ObjectId,"
+    ],
+    [
+      "ref: \"User\","
+    ],
+    [
+      "},"
+    ],
+    [
+      "firstName: {"
+    ],
+    [
+      "type: String,"
+    ],
+    [
+      "required: true,"
+    ],
+    [
+      "},"
+    ],
+    [
+      "lastName: String,"
+    ],
+    [
+      "email: {"
+    ],
+    [
+      "type: String,"
+    ],
+    [
+      "required: true,"
+    ],
+    [
+      "lowercase: true,"
+    ],
+    [
+      "},"
+    ],
+    [
+      "phone: String,"
+    ],
+    [
+      "preferredChannel: {"
+    ],
+    [
+      "type: String,"
+    ],
+    [
+      "enum: [\"PORTAL\", \"EMAIL\", \"PHONE\", \"SMS\", \"WHATSAPP\"],"
+    ],
+    [
+      "default: \"EMAIL\","
+    ],
+    [
+      "},"
+    ],
+    [
+      "language: {"
+    ],
+    [
+      "type: String,"
+    ],
+    [
+      "default: \"en\","
+    ],
+    [
+      "},"
+    ],
+    [
+      "tags: [String],"
+    ],
+    [
+      "status: {"
+    ],
+    [
+      "type: String,"
+    ],
+    [
+      "enum: [\"ACTIVE\", \"INACTIVE\", \"BLOCKED\"],"
+    ],
+    [
+      "default: \"ACTIVE\","
+    ],
+    [
+      "},"
+    ],
+    [
+      "},"
+    ],
+    [
+      "baseSchemaOptions,"
+    ],
+    [
+      ");"
+    ],
+    [
+      "customerSchema.index({"
+    ],
+    [
+      "tenantId: 1,"
+    ],
+    [
+      "email: 1,"
+    ],
+    [
+      "});"
+    ],
+    [
+      "customerSchema.index("
+    ],
+    [
+      "{"
+    ],
+    [
+      "tenantId: 1,"
+    ],
+    [
+      "customerNumber: 1,"
+    ],
+    [
+      "},"
+    ],
+    [
+      "{"
+    ],
+    [
+      "unique: true,"
+    ],
+    [
+      "},"
+    ],
+    [
+      ");"
+    ],
+    [
+      "export const CustomerModel = model(\"Customer\", customerSchema);"
+    ],
+    [
+      "Contact model"
+    ],
+    [
+      "const contactSchema = new Schema("
+    ],
+    [
+      "{"
+    ],
+    [
+      "...baseFields,"
+    ],
+    [
+      "organizationId: {"
+    ],
+    [
+      "type: Schema.Types.ObjectId,"
+    ],
+    [
+      "ref: \"Organization\","
+    ],
+    [
+      "required: true,"
+    ],
+    [
+      "},"
+    ],
+    [
+      "firstName: {"
+    ],
+    [
+      "type: String,"
+    ],
+    [
+      "required: true,"
+    ],
+    [
+      "},"
+    ],
+    [
+      "lastName: String,"
+    ],
+    [
+      "email: String,"
+    ],
+    [
+      "phone: String,"
+    ],
+    [
+      "department: String,"
+    ],
+    [
+      "designation: String,"
+    ],
+    [
+      "contactType: {"
+    ],
+    [
+      "type: String,"
+    ],
+    [
+      "enum: ["
+    ],
+    [
+      "\"PRIMARY\","
+    ],
+    [
+      "\"TECHNICAL\","
+    ],
+    [
+      "\"BILLING\","
+    ],
+    [
+      "\"ESCALATION\","
+    ],
+    [
+      "\"MANAGEMENT\","
+    ],
+    [
+      "],"
+    ],
+    [
+      "},"
+    ],
+    [
+      "isPrimary: {"
+    ],
+    [
+      "type: Boolean,"
+    ],
+    [
+      "default: false,"
+    ],
+    [
+      "},"
+    ],
+    [
+      "portalAccessEnabled: {"
+    ],
+    [
+      "type: Boolean,"
+    ],
+    [
+      "default: false,"
+    ],
+    [
+      "},"
+    ],
+    [
+      "status: {"
+    ],
+    [
+      "type: String,"
+    ],
+    [
+      "enum: [\"ACTIVE\", \"INACTIVE\"],"
+    ],
+    [
+      "default: \"ACTIVE\","
+    ],
+    [
+      "},"
+    ],
+    [
+      "},"
+    ],
+    [
+      "baseSchemaOptions,"
+    ],
+    [
+      ");"
+    ],
+    [
+      "export const ContactModel = model(\"Contact\", contactSchema);"
+    ],
+    [
+      "Asset model"
+    ],
+    [
+      "const assetSchema = new Schema("
+    ],
+    [
+      "{"
+    ],
+    [
+      "...baseFields,"
+    ],
+    [
+      "organizationId: {"
+    ],
+    [
+      "type: Schema.Types.ObjectId,"
+    ],
+    [
+      "ref: \"Organization\","
+    ],
+    [
+      "required: true,"
+    ],
+    [
+      "},"
+    ],
+    [
+      "customerId: {"
+    ],
+    [
+      "type: Schema.Types.ObjectId,"
+    ],
+    [
+      "ref: \"Customer\","
+    ],
+    [
+      "},"
+    ],
+    [
+      "assetTag: {"
+    ],
+    [
+      "type: String,"
+    ],
+    [
+      "required: true,"
+    ],
+    [
+      "},"
+    ],
+    [
+      "productName: {"
+    ],
+    [
+      "type: String,"
+    ],
+    [
+      "required: true,"
+    ],
+    [
+      "},"
+    ],
+    [
+      "productCode: String,"
+    ],
+    [
+      "serialNumber: String,"
+    ],
+    [
+      "modelNumber: String,"
+    ],
+    [
+      "location: String,"
+    ],
+    [
+      "purchaseDate: Date,"
+    ],
+    [
+      "warrantyStartDate: Date,"
+    ],
+    [
+      "warrantyEndDate: Date,"
+    ],
+    [
+      "status: {"
+    ],
+    [
+      "type: String,"
+    ],
+    [
+      "enum: [\"ACTIVE\", \"RETIRED\", \"UNDER_REPAIR\", \"LOST\"],"
+    ],
+    [
+      "default: \"ACTIVE\","
+    ],
+    [
+      "},"
+    ],
+    [
+      "customFields: {"
+    ],
+    [
+      "type: Map,"
+    ],
+    [
+      "of: Schema.Types.Mixed,"
+    ],
+    [
+      "},"
+    ],
+    [
+      "},"
+    ],
+    [
+      "baseSchemaOptions,"
+    ],
+    [
+      ");"
+    ],
+    [
+      "assetSchema.index("
+    ],
+    [
+      "{"
+    ],
+    [
+      "tenantId: 1,"
+    ],
+    [
+      "assetTag: 1,"
+    ],
+    [
+      "},"
+    ],
+    [
+      "{"
+    ],
+    [
+      "unique: true,"
+    ],
+    [
+      "},"
+    ],
+    [
+      ");"
+    ],
+    [
+      "export const AssetModel = model(\"Asset\", assetSchema);"
+    ],
+    [
+      "Service contract model"
+    ],
+    [
+      "const serviceContractSchema = new Schema("
+    ],
+    [
+      "{"
+    ],
+    [
+      "...baseFields,"
+    ],
+    [
+      "organizationId: {"
+    ],
+    [
+      "type: Schema.Types.ObjectId,"
+    ],
+    [
+      "ref: \"Organization\","
+    ],
+    [
+      "required: true,"
+    ],
+    [
+      "},"
+    ],
+    [
+      "contractNumber: {"
+    ],
+    [
+      "type: String,"
+    ],
+    [
+      "required: true,"
+    ],
+    [
+      "},"
+    ],
+    [
+      "contractName: String,"
+    ],
+    [
+      "startDate: {"
+    ],
+    [
+      "type: Date,"
+    ],
+    [
+      "required: true,"
+    ],
+    [
+      "},"
+    ],
+    [
+      "endDate: {"
+    ],
+    [
+      "type: Date,"
+    ],
+    [
+      "required: true,"
+    ],
+    [
+      "},"
+    ],
+    [
+      "slaPolicyId: {"
+    ],
+    [
+      "type: Schema.Types.ObjectId,"
+    ],
+    [
+      "ref: \"SlaPolicy\","
+    ],
+    [
+      "},"
+    ],
+    [
+      "businessCalendarId: {"
+    ],
+    [
+      "type: Schema.Types.ObjectId,"
+    ],
+    [
+      "ref: \"BusinessCalendar\","
+    ],
+    [
+      "},"
+    ],
+    [
+      "coveredAssetIds: ["
+    ],
+    [
+      "{"
+    ],
+    [
+      "type: Schema.Types.ObjectId,"
+    ],
+    [
+      "ref: \"Asset\","
+    ],
+    [
+      "},"
+    ],
+    [
+      "],"
+    ],
+    [
+      "status: {"
+    ],
+    [
+      "type: String,"
+    ],
+    [
+      "enum: [\"DRAFT\", \"ACTIVE\", \"EXPIRED\", \"TERMINATED\"],"
+    ],
+    [
+      "default: \"DRAFT\","
+    ],
+    [
+      "},"
+    ],
+    [
+      "},"
+    ],
+    [
+      "baseSchemaOptions,"
+    ],
+    [
+      ");"
+    ],
+    [
+      "export const ServiceContractModel = model("
+    ],
+    [
+      "\"ServiceContract\","
+    ],
+    [
+      "serviceContractSchema,"
+    ],
+    [
+      ");"
+    ]
+  ]
+}

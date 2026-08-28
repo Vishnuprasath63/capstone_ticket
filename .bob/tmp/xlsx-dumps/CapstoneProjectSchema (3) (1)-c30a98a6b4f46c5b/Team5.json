@@ -1,0 +1,656 @@
+{
+  "name": "Team5",
+  "headers": [
+    "Team 5 — Messages, Notes, Attachments and Activity"
+  ],
+  "rows": [
+    [
+      null
+    ],
+    [
+      null
+    ],
+    [
+      null
+    ],
+    [
+      "Ticket message model"
+    ],
+    [
+      "const ticketMessageSchema = new Schema("
+    ],
+    [
+      "{"
+    ],
+    [
+      "...baseFields,"
+    ],
+    [
+      "ticketId: {"
+    ],
+    [
+      "type: Schema.Types.ObjectId,"
+    ],
+    [
+      "ref: \"Ticket\","
+    ],
+    [
+      "required: true,"
+    ],
+    [
+      "index: true,"
+    ],
+    [
+      "},"
+    ],
+    [
+      "messageType: {"
+    ],
+    [
+      "type: String,"
+    ],
+    [
+      "enum: ["
+    ],
+    [
+      "\"CUSTOMER_MESSAGE\","
+    ],
+    [
+      "\"AGENT_REPLY\","
+    ],
+    [
+      "\"PRIVATE_NOTE\","
+    ],
+    [
+      "\"FORWARDED_MESSAGE\","
+    ],
+    [
+      "\"SYSTEM_MESSAGE\","
+    ],
+    [
+      "],"
+    ],
+    [
+      "required: true,"
+    ],
+    [
+      "},"
+    ],
+    [
+      "visibility: {"
+    ],
+    [
+      "type: String,"
+    ],
+    [
+      "enum: [\"PUBLIC\", \"INTERNAL\"],"
+    ],
+    [
+      "required: true,"
+    ],
+    [
+      "},"
+    ],
+    [
+      "channel: {"
+    ],
+    [
+      "type: String,"
+    ],
+    [
+      "enum: [\"PORTAL\", \"EMAIL\", \"PHONE\", \"CHAT\", \"API\", \"SYSTEM\"],"
+    ],
+    [
+      "},"
+    ],
+    [
+      "senderUserId: {"
+    ],
+    [
+      "type: Schema.Types.ObjectId,"
+    ],
+    [
+      "ref: \"User\","
+    ],
+    [
+      "},"
+    ],
+    [
+      "senderCustomerId: {"
+    ],
+    [
+      "type: Schema.Types.ObjectId,"
+    ],
+    [
+      "ref: \"Customer\","
+    ],
+    [
+      "},"
+    ],
+    [
+      "senderEmail: String,"
+    ],
+    [
+      "recipientEmails: [String],"
+    ],
+    [
+      "ccEmails: [String],"
+    ],
+    [
+      "bccEmails: [String],"
+    ],
+    [
+      "subject: String,"
+    ],
+    [
+      "bodyText: String,"
+    ],
+    [
+      "bodyHtml: String,"
+    ],
+    [
+      "attachmentIds: ["
+    ],
+    [
+      "{"
+    ],
+    [
+      "type: Schema.Types.ObjectId,"
+    ],
+    [
+      "ref: \"Attachment\","
+    ],
+    [
+      "},"
+    ],
+    [
+      "],"
+    ],
+    [
+      "mentionedUserIds: ["
+    ],
+    [
+      "{"
+    ],
+    [
+      "type: Schema.Types.ObjectId,"
+    ],
+    [
+      "ref: \"User\","
+    ],
+    [
+      "},"
+    ],
+    [
+      "],"
+    ],
+    [
+      "externalMessageId: String,"
+    ],
+    [
+      "externalThreadId: String,"
+    ],
+    [
+      "replyToMessageId: {"
+    ],
+    [
+      "type: Schema.Types.ObjectId,"
+    ],
+    [
+      "ref: \"TicketMessage\","
+    ],
+    [
+      "},"
+    ],
+    [
+      "deliveryStatus: {"
+    ],
+    [
+      "type: String,"
+    ],
+    [
+      "enum: [\"DRAFT\", \"QUEUED\", \"SENT\", \"DELIVERED\", \"FAILED\"],"
+    ],
+    [
+      "default: \"SENT\","
+    ],
+    [
+      "},"
+    ],
+    [
+      "},"
+    ],
+    [
+      "baseSchemaOptions,"
+    ],
+    [
+      ");"
+    ],
+    [
+      "ticketMessageSchema.index({"
+    ],
+    [
+      "tenantId: 1,"
+    ],
+    [
+      "ticketId: 1,"
+    ],
+    [
+      "createdAt: 1,"
+    ],
+    [
+      "});"
+    ],
+    [
+      "ticketMessageSchema.index({"
+    ],
+    [
+      "tenantId: 1,"
+    ],
+    [
+      "externalMessageId: 1,"
+    ],
+    [
+      "});"
+    ],
+    [
+      "export const TicketMessageModel = model("
+    ],
+    [
+      "\"TicketMessage\","
+    ],
+    [
+      "ticketMessageSchema,"
+    ],
+    [
+      ");"
+    ],
+    [
+      "Attachment model"
+    ],
+    [
+      "const attachmentSchema = new Schema("
+    ],
+    [
+      "{"
+    ],
+    [
+      "...baseFields,"
+    ],
+    [
+      "ticketId: {"
+    ],
+    [
+      "type: Schema.Types.ObjectId,"
+    ],
+    [
+      "ref: \"Ticket\","
+    ],
+    [
+      "index: true,"
+    ],
+    [
+      "},"
+    ],
+    [
+      "messageId: {"
+    ],
+    [
+      "type: Schema.Types.ObjectId,"
+    ],
+    [
+      "ref: \"TicketMessage\","
+    ],
+    [
+      "},"
+    ],
+    [
+      "fileName: {"
+    ],
+    [
+      "type: String,"
+    ],
+    [
+      "required: true,"
+    ],
+    [
+      "},"
+    ],
+    [
+      "mimeType: String,"
+    ],
+    [
+      "size: Number,"
+    ],
+    [
+      "storageProvider: {"
+    ],
+    [
+      "type: String,"
+    ],
+    [
+      "enum: [\"S3\", \"AZURE_BLOB\", \"LOCAL\"],"
+    ],
+    [
+      "default: \"S3\","
+    ],
+    [
+      "},"
+    ],
+    [
+      "storageKey: {"
+    ],
+    [
+      "type: String,"
+    ],
+    [
+      "required: true,"
+    ],
+    [
+      "},"
+    ],
+    [
+      "checksum: String,"
+    ],
+    [
+      "visibility: {"
+    ],
+    [
+      "type: String,"
+    ],
+    [
+      "enum: [\"PUBLIC\", \"INTERNAL\"],"
+    ],
+    [
+      "default: \"PUBLIC\","
+    ],
+    [
+      "},"
+    ],
+    [
+      "scanStatus: {"
+    ],
+    [
+      "type: String,"
+    ],
+    [
+      "enum: [\"PENDING\", \"SAFE\", \"INFECTED\", \"FAILED\"],"
+    ],
+    [
+      "default: \"PENDING\","
+    ],
+    [
+      "},"
+    ],
+    [
+      "uploadedByUserId: {"
+    ],
+    [
+      "type: Schema.Types.ObjectId,"
+    ],
+    [
+      "ref: \"User\","
+    ],
+    [
+      "},"
+    ],
+    [
+      "uploadedByCustomerId: {"
+    ],
+    [
+      "type: Schema.Types.ObjectId,"
+    ],
+    [
+      "ref: \"Customer\","
+    ],
+    [
+      "},"
+    ],
+    [
+      "},"
+    ],
+    [
+      "baseSchemaOptions,"
+    ],
+    [
+      ");"
+    ],
+    [
+      "export const AttachmentModel = model(\"Attachment\", attachmentSchema);"
+    ],
+    [
+      "Ticket activity model"
+    ],
+    [
+      "const ticketActivitySchema = new Schema("
+    ],
+    [
+      "{"
+    ],
+    [
+      "tenantId: {"
+    ],
+    [
+      "type: Schema.Types.ObjectId,"
+    ],
+    [
+      "ref: \"Tenant\","
+    ],
+    [
+      "required: true,"
+    ],
+    [
+      "index: true,"
+    ],
+    [
+      "},"
+    ],
+    [
+      "ticketId: {"
+    ],
+    [
+      "type: Schema.Types.ObjectId,"
+    ],
+    [
+      "ref: \"Ticket\","
+    ],
+    [
+      "required: true,"
+    ],
+    [
+      "index: true,"
+    ],
+    [
+      "},"
+    ],
+    [
+      "eventType: {"
+    ],
+    [
+      "type: String,"
+    ],
+    [
+      "required: true,"
+    ],
+    [
+      "},"
+    ],
+    [
+      "actorUserId: {"
+    ],
+    [
+      "type: Schema.Types.ObjectId,"
+    ],
+    [
+      "ref: \"User\","
+    ],
+    [
+      "},"
+    ],
+    [
+      "actorCustomerId: {"
+    ],
+    [
+      "type: Schema.Types.ObjectId,"
+    ],
+    [
+      "ref: \"Customer\","
+    ],
+    [
+      "},"
+    ],
+    [
+      "source: {"
+    ],
+    [
+      "type: String,"
+    ],
+    [
+      "enum: [\"USER\", \"CUSTOMER\", \"SYSTEM\", \"AUTOMATION\", \"INTEGRATION\"],"
+    ],
+    [
+      "},"
+    ],
+    [
+      "message: String,"
+    ],
+    [
+      "changes: ["
+    ],
+    [
+      "{"
+    ],
+    [
+      "field: String,"
+    ],
+    [
+      "oldValue: Schema.Types.Mixed,"
+    ],
+    [
+      "newValue: Schema.Types.Mixed,"
+    ],
+    [
+      "},"
+    ],
+    [
+      "],"
+    ],
+    [
+      "metadata: Schema.Types.Mixed,"
+    ],
+    [
+      "correlationId: String,"
+    ],
+    [
+      "},"
+    ],
+    [
+      "{"
+    ],
+    [
+      "timestamps: {"
+    ],
+    [
+      "createdAt: true,"
+    ],
+    [
+      "updatedAt: false,"
+    ],
+    [
+      "},"
+    ],
+    [
+      "},"
+    ],
+    [
+      ");"
+    ],
+    [
+      "ticketActivitySchema.index({"
+    ],
+    [
+      "tenantId: 1,"
+    ],
+    [
+      "ticketId: 1,"
+    ],
+    [
+      "createdAt: -1,"
+    ],
+    [
+      "});"
+    ],
+    [
+      "export const TicketActivityModel = model("
+    ],
+    [
+      "\"TicketActivity\","
+    ],
+    [
+      "ticketActivitySchema,"
+    ],
+    [
+      ");"
+    ],
+    [
+      null
+    ],
+    [
+      "Additional Team 5 collections:"
+    ],
+    [
+      null
+    ],
+    [
+      "ticketDrafts {"
+    ],
+    [
+      "tenantId,"
+    ],
+    [
+      "ticketId,"
+    ],
+    [
+      "userId,"
+    ],
+    [
+      "mode,"
+    ],
+    [
+      "bodyText,"
+    ],
+    [
+      "bodyHtml,"
+    ],
+    [
+      "attachmentIds,"
+    ],
+    [
+      "updatedAt"
+    ],
+    [
+      "}"
+    ],
+    [
+      "ticketWatchers {"
+    ],
+    [
+      "tenantId,"
+    ],
+    [
+      "ticketId,"
+    ],
+    [
+      "userId,"
+    ],
+    [
+      "notificationLevel,"
+    ],
+    [
+      "createdAt"
+    ],
+    [
+      "}"
+    ]
+  ]
+}

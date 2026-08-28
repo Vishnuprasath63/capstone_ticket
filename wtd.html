@@ -1,0 +1,243 @@
+
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>TicketFlow Capstone — Handoff Summary</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, "Segoe UI", system-ui, sans-serif; font-size: 14px; line-height: 1.6; background: #ffffff; color: #1f2328; padding: 32px 24px; }
+  .page { max-width: 760px; margin: 0 auto; }
+  h1 { font-size: 1.4rem; font-weight: 700; margin-bottom: 4px; }
+  .sub { color: #57606a; font-size: 0.88rem; margin-bottom: 28px; }
+  h2 { font-size: 1rem; font-weight: 700; margin: 24px 0 10px; padding-bottom: 4px; border-bottom: 1px solid #e5e7eb; color: #1f2328; }
+  h3 { font-size: 0.9rem; font-weight: 600; margin: 14px 0 6px; color: #3b82d4; }
+  p, li { font-size: 0.88rem; color: #1f2328; margin-bottom: 4px; }
+  ul { padding-left: 18px; }
+  li { margin-bottom: 3px; }
+  .done { color: #1a7f37; }
+  .todo { color: #bc4c00; }
+  .inprog { color: #7c5cd8; }
+  .badge { display: inline-block; padding: 1px 7px; border-radius: 10px; font-size: 0.72rem; font-weight: 600; vertical-align: middle; margin-left: 4px; }
+  .badge-done { background: #dafbe1; color: #1a7f37; }
+  .badge-todo { background: #fff1e5; color: #bc4c00; }
+  .badge-partial { background: #ede9fe; color: #7c5cd8; }
+  .badge-note { background: #f1f8ff; color: #3b82d4; border: 1px solid #c5e0f7; }
+  .section { background: #f7f8fa; border: 1px solid #e5e7eb; border-radius: 8px; padding: 14px 16px; margin-bottom: 14px; }
+  .file { font-family: "Consolas", "SFMono-Regular", monospace; background: #f0f2f5; padding: 1px 5px; border-radius: 4px; font-size: 0.82rem; color: #24292f; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.82rem; margin-top: 8px; }
+  th { background: #f0f2f5; text-align: left; padding: 6px 10px; font-weight: 600; border-bottom: 1px solid #e5e7eb; }
+  td { padding: 5px 10px; border-bottom: 1px solid #f0f2f5; vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+  .tick::before { content: "✅ "; }
+  .cross::before { content: "🔲 "; }
+  .half::before { content: "⬜ "; }
+  .warn { background: #fff8e1; border: 1px solid #ffe58f; border-radius: 6px; padding: 8px 12px; font-size: 0.83rem; margin-bottom: 12px; }
+  footer { margin-top: 40px; padding-top: 12px; border-top: 1px solid #e5e7eb; text-align: center; font-size: 12px; color: #57606a; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <h1>TicketFlow Capstone — Project Handoff</h1>
+  <p class="sub">Full-stack ticket management system · React/TypeScript frontend + Node/Express/TypeScript backend · MongoDB · Keycloak (deferred)</p>
+
+  
+  <h2>⚙️ Key Architecture Rules (carry into new chat)</h2>
+  <div class="section">
+    <ul>
+      <li><strong>Auth:</strong> Keycloak deferred — <span class="file">SKIP_KC=true</span> in <span class="file">backend/.env</span> bypasses JWT. Protected routes use <span class="file">X-Dev-Email</span> header to load user from MongoDB.</li>
+      <li><strong>Schema source:</strong> <span class="file">CapstoneProjectSchema (3) (1).xlsx</span> — all models match that sheet exactly.</li>
+      <li><strong>Multi-tenant:</strong> every document has <span class="file">tenantId</span>.</li>
+      <li><strong>Backend:</strong> TypeScript, CommonJS (<em>no</em> <span class="file">"type":"module"</span>), <span class="file">ts-node-dev</span>, <span class="file">module: CommonJS</span> in tsconfig.</li>
+      <li><strong>Frontend:</strong> React + TypeScript + React Bootstrap + Vite + React Router v7. Auth is fully mock via <span class="file">AuthContext.tsx</span>.</li>
+      <li><strong>Security:</strong> Never bind to 0.0.0.0, never log secrets, no stack traces to client, structured JSON logging (Winston).</li>
+      <li><strong>Demo credentials:</strong> <span class="file">admin@example.com / Password1!</span> → MFA · <span class="file">user@example.com / Password1!</span> → direct login · OTP: <span class="file">123456</span></li>
+    </ul>
+  </div>
+
+  
+  <h2>🖥️ Frontend Status</h2>
+
+  <h3>Team 1 — Auth / Users / Roles <span class="badge badge-done">COMPLETE</span></h3>
+  <div class="section">
+    <table>
+      <thead><tr><th>Screen</th><th>File</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><td>SCR-1.1 Login</td><td class="file">pages/LoginPage.tsx</td><td class="done tick">Brand panel, tenant selector, email/username, password, SSO (Google/MS), remember-me, forgot-password, locked/network error states</td></tr>
+        <tr><td>SCR-1.2 MFA</td><td class="file">pages/MFAVerificationPage.tsx</td><td class="done tick">6-digit OTP, paste support, trust-device, resend limit, recovery code mode</td></tr>
+        <tr><td>SCR-1.3 User Management</td><td class="file">modules/team01-auth/pages/UserManagementPage.tsx</td><td class="done tick">Table, search/filter/pagination, offcanvas drawer, unsaved-changes guard</td></tr>
+        <tr><td>SCR-1.4 Roles &amp; Permissions</td><td class="file">modules/team01-auth/pages/RolesPermissionsPage.tsx</td><td class="done tick">Role list, permission matrix, field restrictions tab, audit log tab</td></tr>
+        <tr><td>SCR-1.5 My Profile</td><td class="file">modules/team01-auth/pages/MyProfilePage.tsx</td><td class="done tick">Profile/password/MFA/sessions/notifications tabs, password strength meter</td></tr>
+        <tr><td>Phase 5 — API wiring</td><td class="file">context/AuthContext.tsx</td><td class="done tick">login/verifyMFA/logout wired to real backend (/api/auth/login, /api/auth/mfa/verify, /api/auth/logout, /api/me); graceful mock fallback when backend offline; accessToken exposed on context</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Team 3 — Tickets <span class="badge badge-done">COMPLETE</span></h3>
+  <div class="section">
+    <table>
+      <thead><tr><th>Screen</th><th>File</th><th>Route</th></tr></thead>
+      <tbody>
+        <tr><td>SCR-4.1 All Tickets</td><td class="file">modules/team03-tickets/pages/AllTicketsPage.tsx</td><td class="file">/tickets/all</td></tr>
+        <tr><td>SCR-4.2 My Tickets</td><td class="file">modules/team03-tickets/pages/MyTicketsPage.tsx</td><td class="file">/tickets/mine</td></tr>
+        <tr><td>SCR-3.1 Create Ticket</td><td class="file">modules/team03-tickets/pages/CreateTicketPage.tsx</td><td class="file">/tickets/new</td></tr>
+        <tr><td>SCR-3.2 Service Catalogue</td><td class="file">modules/team03-tickets/pages/ServiceCataloguePage.tsx</td><td class="file">/tickets/catalogue</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Team 4 — Queues &amp; Views <span class="badge badge-partial">PARTIAL</span></h3>
+  <div class="section">
+    <table>
+      <thead><tr><th>Screen</th><th>File</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><td>SCR-4.3 Team Queue</td><td class="file">modules/team04-queues/pages/QueuePage.tsx</td><td class="done tick">Built — KPI strip, filters, sort by SLA/wait/priority, assign dropdown</td></tr>
+        <tr><td>SCR-4.4 Saved Views</td><td class="file">modules/team04-queues/pages/SavedViewsPage.tsx</td><td class="done tick">Built — card grid, create/edit/delete modal with filter rule builder</td></tr>
+        <tr><td>SCR-4.5 Global Search</td><td>—</td><td class="todo cross"><strong>NOT BUILT</strong> — SearchPage.tsx needed</td></tr>
+        <tr><td>nav wired?</td><td class="file">config/navigation.config.ts</td><td class="todo cross"><strong>QueuePage &amp; SavedViewsPage built but nav still points to QueuesHome — needs update</strong></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Team 5 — Conversations <span class="badge badge-done">COMPLETE</span></h3>
+  <div class="section">
+    <table>
+      <thead><tr><th>Screen</th><th>File</th><th>Route</th></tr></thead>
+      <tbody>
+        <tr><td>SCR-5.1 Ticket Workspace</td><td class="file">modules/team05-messages/pages/TicketWorkspacePage.tsx</td><td class="file">/conversations &amp; /tickets/:id</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Team 6 — Workflow &amp; SLA <span class="badge badge-todo">NOT BUILT</span></h3>
+  <div class="section">
+    <table>
+      <thead><tr><th>Screen</th><th>File needed</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><td>SCR-6.1/6.2 Automation Rules</td><td class="file">modules/team06-workflow/pages/AutomationRulesPage.tsx</td><td class="todo cross">Not built — placeholder only</td></tr>
+        <tr><td>SCR-6.3/6.4/6.5 SLA Policies</td><td class="file">modules/team06-workflow/pages/SLAPoliciesPage.tsx</td><td class="todo cross">Not built — placeholder only</td></tr>
+        <tr><td>nav wired?</td><td class="file">config/navigation.config.ts</td><td class="todo cross">Still points to WorkflowHome placeholder</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Teams 7–11 — All Placeholders <span class="badge badge-note">OUT OF SCOPE</span></h3>
+  <div class="section">
+    <p>Notifications, Knowledge Base, ITIL, Reports, Config — all show PlaceholderPage. These belong to Teams 7–11 and are not Team 1's responsibility.</p>
+  </div>
+
+  <h3>Routing &amp; Navigation <span class="badge badge-partial">PARTIAL</span></h3>
+  <div class="section">
+    <table>
+      <thead><tr><th>Item</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><td><span class="file">routes/AppRoutes.tsx</span> — /tickets/:id dynamic route</td><td class="done tick">Done</td></tr>
+        <tr><td><span class="file">config/navigation.config.ts</span> — Team 3 routes wired</td><td class="done tick">Done (AllTickets, MyTickets, ServiceCatalogue, CreateTicket)</td></tr>
+        <tr><td><span class="file">config/navigation.config.ts</span> — Team 5 wired</td><td class="done tick">Done (TicketWorkspacePage)</td></tr>
+        <tr><td><span class="file">config/navigation.config.ts</span> — Team 4 wired</td><td class="todo cross"><strong>TODO:</strong> /queues/list → QueuePage, /queues/views → SavedViewsPage</td></tr>
+        <tr><td><span class="file">config/navigation.config.ts</span> — Team 6 wired</td><td class="todo cross"><strong>TODO:</strong> after AutomationRulesPage &amp; SLAPoliciesPage are built</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  
+  <h2>🗄️ Backend Status <span class="badge badge-done">COMPLETE (Phase 1–3)</span></h2>
+  <div class="section">
+    <table>
+      <thead><tr><th>Layer</th><th>Files</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><td>Models</td><td class="file">tenant, user, role, support-team, ticket, service-catalog-item, request-form-schema, saved-view, ticket-message</td><td class="done tick">All match xlsx schema exactly</td></tr>
+        <tr><td>Auth middleware</td><td class="file">src/middleware/auth.ts</td><td class="done tick">JWKS JWT + SKIP_KC dev bypass</td></tr>
+        <tr><td>RBAC middleware</td><td class="file">src/middleware/rbac.ts</td><td class="done tick">requirePermission, requireAnyRole, assertSameTenant</td></tr>
+        <tr><td>Controllers</td><td class="file">auth, users, roles, me, tickets, service-catalogue</td><td class="done tick">Full REST CRUD</td></tr>
+        <tr><td>Routes</td><td class="file">/api/auth /api/users /api/roles /api/me /api/tickets /api/service-catalogue</td><td class="done tick">All mounted in app.ts</td></tr>
+        <tr><td>Config</td><td class="file">db.ts (5-retry), keycloak.ts (fetch-based KC Admin REST)</td><td class="done tick">Done</td></tr>
+        <tr><td>Utils</td><td class="file">logger.ts, error-handler.ts, api-response.ts</td><td class="done tick">Done</td></tr>
+        <tr><td>Seed script</td><td class="file">src/scripts/seed.ts</td><td class="done tick">Creates Tenant + 4 Roles + admin User</td></tr>
+        <tr><td>TypeScript</td><td>tsc --noEmit</td><td class="done tick">0 errors</td></tr>
+        <tr><td>Queue/Workflow APIs</td><td>—</td><td class="todo cross"><strong>TODO:</strong> No controller/routes for queues, saved-views, workflow, SLA yet</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  
+  <h2>🔲 What To Do Next (ordered priority)</h2>
+  <div class="section">
+    <table>
+      <thead><tr><th>#</th><th>Task</th><th>Files</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>1</td>
+          <td><strong>Wire Team 4 nav</strong> — update navigation.config.ts so /queues/list → QueuePage, /queues/views → SavedViewsPage</td>
+          <td class="file">frontend/src/config/navigation.config.ts</td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td><strong>Build SearchPage.tsx</strong> (SCR-4.5) — global full-text ticket search with filters &amp; results table</td>
+          <td class="file">modules/team04-queues/pages/SearchPage.tsx</td>
+        </tr>
+        <tr>
+          <td>3</td>
+          <td><strong>Build AutomationRulesPage.tsx</strong> (SCR-6.1/6.2) — rule list + rule builder (trigger / condition / action)</td>
+          <td class="file">modules/team06-workflow/pages/AutomationRulesPage.tsx</td>
+        </tr>
+        <tr>
+          <td>4</td>
+          <td><strong>Build SLAPoliciesPage.tsx</strong> (SCR-6.3–6.5) — SLA policy list, breach tracking table, policy editor modal</td>
+          <td class="file">modules/team06-workflow/pages/SLAPoliciesPage.tsx</td>
+        </tr>
+        <tr>
+          <td>5</td>
+          <td><strong>Wire Team 6 nav</strong> — update navigation.config.ts so /workflow/rules → AutomationRulesPage, /workflow/sla → SLAPoliciesPage</td>
+          <td class="file">frontend/src/config/navigation.config.ts</td>
+        </tr>
+        <tr>
+          <td>6</td>
+          <td><strong>Backend Queue &amp; SLA APIs</strong> — controllers + routes for saved-views (/api/saved-views) and SLA policies (/api/sla-policies)</td>
+          <td class="file">backend/src/controllers/ + routes/</td>
+        </tr>
+        <tr>
+          <td>7</td>
+          <td><strong class="done">✅ Phase 5 — Wire frontend to real API</strong> — AuthContext now calls /api/auth/login, /api/auth/mfa/verify, /api/auth/logout, /api/me; tokens stored in sessionStorage; graceful mock fallback when backend offline</td>
+          <td class="file">frontend/src/context/AuthContext.tsx</td>
+        </tr>
+        <tr>
+          <td>8</td>
+          <td><strong>Keycloak integration</strong> — when trainer covers it, set SKIP_KC=false and test JWT flow end-to-end (no code changes needed in backend)</td>
+          <td class="file">backend/.env</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  
+  <h2>📁 Key File Locations</h2>
+  <div class="section">
+    <table>
+      <thead><tr><th>What</th><th>Path</th></tr></thead>
+      <tbody>
+        <tr><td>Schema (source of truth)</td><td class="file">CapstoneProjectSchema (3) (1).xlsx</td></tr>
+        <tr><td>Frontend entry</td><td class="file">frontend/src/App.tsx</td></tr>
+        <tr><td>Nav registry</td><td class="file">frontend/src/config/navigation.config.ts</td></tr>
+        <tr><td>Router</td><td class="file">frontend/src/routes/AppRoutes.tsx</td></tr>
+        <tr><td>Auth context (mock)</td><td class="file">frontend/src/context/AuthContext.tsx</td></tr>
+        <tr><td>Backend entry</td><td class="file">backend/server.ts</td></tr>
+        <tr><td>Backend routes mount</td><td class="file">backend/app.ts</td></tr>
+        <tr><td>Backend env</td><td class="file">backend/.env (SKIP_KC=true, MONGO_URI, PORT=5000)</td></tr>
+        <tr><td>All pages (Team 1)</td><td class="file">frontend/src/modules/team01-auth/pages/</td></tr>
+        <tr><td>All pages (Team 3)</td><td class="file">frontend/src/modules/team03-tickets/pages/</td></tr>
+        <tr><td>All pages (Team 4)</td><td class="file">frontend/src/modules/team04-queues/pages/</td></tr>
+        <tr><td>All pages (Team 5)</td><td class="file">frontend/src/modules/team05-messages/pages/</td></tr>
+        <tr><td>All pages (Team 6)</td><td class="file">frontend/src/modules/team06-workflow/pages/</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="warn">
+    ⚠️ The deleted <span class="file">.js</span> files in <span class="file">backend/src/</span> were leftover pre-TypeScript artifacts — all <span class="file">.ts</span> equivalents exist and compile cleanly. The deletions are harmless.
+  </div>
+
+  <footer>Made with IBM Bob</footer>
+</div>
+</body>
+</html>

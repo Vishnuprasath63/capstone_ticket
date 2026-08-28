@@ -1,0 +1,611 @@
+{
+  "name": "Team1",
+  "headers": [
+    "Team 1 — Authentication, Users, Roles and Support Teams"
+  ],
+  "rows": [
+    [
+      "User model"
+    ],
+    [
+      "// src/modules/identity/models/user.model.ts"
+    ],
+    [
+      "import { Schema, model } from \"mongoose\";"
+    ],
+    [
+      "import { baseFields, baseSchemaOptions } from \"../../../shared/database/base-fields.js\";"
+    ],
+    [
+      "const userSchema = new Schema("
+    ],
+    [
+      "{"
+    ],
+    [
+      "...baseFields,"
+    ],
+    [
+      "employeeCode: {"
+    ],
+    [
+      "type: String,"
+    ],
+    [
+      "trim: true,"
+    ],
+    [
+      "},"
+    ],
+    [
+      "firstName: {"
+    ],
+    [
+      "type: String,"
+    ],
+    [
+      "required: true,"
+    ],
+    [
+      "trim: true,"
+    ],
+    [
+      "},"
+    ],
+    [
+      "lastName: {"
+    ],
+    [
+      "type: String,"
+    ],
+    [
+      "required: true,"
+    ],
+    [
+      "trim: true,"
+    ],
+    [
+      "},"
+    ],
+    [
+      "email: {"
+    ],
+    [
+      "type: String,"
+    ],
+    [
+      "required: true,"
+    ],
+    [
+      "lowercase: true,"
+    ],
+    [
+      "trim: true,"
+    ],
+    [
+      "},"
+    ],
+    [
+      "phone: String,"
+    ],
+    [
+      "passwordHash: {"
+    ],
+    [
+      "type: String,"
+    ],
+    [
+      "select: false,"
+    ],
+    [
+      "},"
+    ],
+    [
+      "roleIds: ["
+    ],
+    [
+      "{"
+    ],
+    [
+      "type: Schema.Types.ObjectId,"
+    ],
+    [
+      "ref: \"Role\","
+    ],
+    [
+      "},"
+    ],
+    [
+      "],"
+    ],
+    [
+      "teamIds: ["
+    ],
+    [
+      "{"
+    ],
+    [
+      "type: Schema.Types.ObjectId,"
+    ],
+    [
+      "ref: \"SupportTeam\","
+    ],
+    [
+      "},"
+    ],
+    [
+      "],"
+    ],
+    [
+      "status: {"
+    ],
+    [
+      "type: String,"
+    ],
+    [
+      "enum: [\"ACTIVE\", \"INACTIVE\", \"LOCKED\", \"INVITED\"],"
+    ],
+    [
+      "default: \"INVITED\","
+    ],
+    [
+      "index: true,"
+    ],
+    [
+      "},"
+    ],
+    [
+      "timezone: {"
+    ],
+    [
+      "type: String,"
+    ],
+    [
+      "default: \"Asia/Kolkata\","
+    ],
+    [
+      "},"
+    ],
+    [
+      "locale: {"
+    ],
+    [
+      "type: String,"
+    ],
+    [
+      "default: \"en-IN\","
+    ],
+    [
+      "},"
+    ],
+    [
+      "authenticationProvider: {"
+    ],
+    [
+      "type: String,"
+    ],
+    [
+      "enum: [\"LOCAL\", \"GOOGLE\", \"MICROSOFT\", \"KEYCLOAK\"],"
+    ],
+    [
+      "default: \"LOCAL\","
+    ],
+    [
+      "},"
+    ],
+    [
+      "externalIdentityId: String,"
+    ],
+    [
+      "mfa: {"
+    ],
+    [
+      "enabled: {"
+    ],
+    [
+      "type: Boolean,"
+    ],
+    [
+      "default: false,"
+    ],
+    [
+      "},"
+    ],
+    [
+      "secretEncrypted: {"
+    ],
+    [
+      "type: String,"
+    ],
+    [
+      "select: false,"
+    ],
+    [
+      "},"
+    ],
+    [
+      "recoveryCodes: {"
+    ],
+    [
+      "type: [String],"
+    ],
+    [
+      "select: false,"
+    ],
+    [
+      "},"
+    ],
+    [
+      "},"
+    ],
+    [
+      "lastLoginAt: Date,"
+    ],
+    [
+      "},"
+    ],
+    [
+      "baseSchemaOptions,"
+    ],
+    [
+      ");"
+    ],
+    [
+      "userSchema.index("
+    ],
+    [
+      "{"
+    ],
+    [
+      "tenantId: 1,"
+    ],
+    [
+      "email: 1,"
+    ],
+    [
+      "},"
+    ],
+    [
+      "{"
+    ],
+    [
+      "unique: true,"
+    ],
+    [
+      "},"
+    ],
+    [
+      ");"
+    ],
+    [
+      "export const UserModel = model(\"User\", userSchema);"
+    ],
+    [
+      "Role model"
+    ],
+    [
+      "const permissionSchema = new Schema("
+    ],
+    [
+      "{"
+    ],
+    [
+      "module: {"
+    ],
+    [
+      "type: String,"
+    ],
+    [
+      "required: true,"
+    ],
+    [
+      "},"
+    ],
+    [
+      "actions: ["
+    ],
+    [
+      "{"
+    ],
+    [
+      "type: String,"
+    ],
+    [
+      "enum: [\"CREATE\", \"READ\", \"UPDATE\", \"DELETE\", \"EXPORT\", \"APPROVE\"],"
+    ],
+    [
+      "},"
+    ],
+    [
+      "],"
+    ],
+    [
+      "dataScope: {"
+    ],
+    [
+      "type: String,"
+    ],
+    [
+      "enum: [\"OWN\", \"TEAM\", \"DEPARTMENT\", \"ALL\"],"
+    ],
+    [
+      "default: \"OWN\","
+    ],
+    [
+      "},"
+    ],
+    [
+      "allowedFields: [String],"
+    ],
+    [
+      "deniedFields: [String],"
+    ],
+    [
+      "},"
+    ],
+    [
+      "{"
+    ],
+    [
+      "_id: false,"
+    ],
+    [
+      "},"
+    ],
+    [
+      ");"
+    ],
+    [
+      "const roleSchema = new Schema("
+    ],
+    [
+      "{"
+    ],
+    [
+      "...baseFields,"
+    ],
+    [
+      "name: {"
+    ],
+    [
+      "type: String,"
+    ],
+    [
+      "required: true,"
+    ],
+    [
+      "},"
+    ],
+    [
+      "code: {"
+    ],
+    [
+      "type: String,"
+    ],
+    [
+      "required: true,"
+    ],
+    [
+      "uppercase: true,"
+    ],
+    [
+      "},"
+    ],
+    [
+      "description: String,"
+    ],
+    [
+      "permissions: [permissionSchema],"
+    ],
+    [
+      "isSystemRole: {"
+    ],
+    [
+      "type: Boolean,"
+    ],
+    [
+      "default: false,"
+    ],
+    [
+      "},"
+    ],
+    [
+      "status: {"
+    ],
+    [
+      "type: String,"
+    ],
+    [
+      "enum: [\"ACTIVE\", \"INACTIVE\"],"
+    ],
+    [
+      "default: \"ACTIVE\","
+    ],
+    [
+      "},"
+    ],
+    [
+      "},"
+    ],
+    [
+      "baseSchemaOptions,"
+    ],
+    [
+      ");"
+    ],
+    [
+      "roleSchema.index("
+    ],
+    [
+      "{"
+    ],
+    [
+      "tenantId: 1,"
+    ],
+    [
+      "code: 1,"
+    ],
+    [
+      "},"
+    ],
+    [
+      "{"
+    ],
+    [
+      "unique: true,"
+    ],
+    [
+      "},"
+    ],
+    [
+      ");"
+    ],
+    [
+      "export const RoleModel = model(\"Role\", roleSchema);"
+    ],
+    [
+      "Support team model"
+    ],
+    [
+      "const supportTeamSchema = new Schema("
+    ],
+    [
+      "{"
+    ],
+    [
+      "...baseFields,"
+    ],
+    [
+      "name: {"
+    ],
+    [
+      "type: String,"
+    ],
+    [
+      "required: true,"
+    ],
+    [
+      "},"
+    ],
+    [
+      "code: {"
+    ],
+    [
+      "type: String,"
+    ],
+    [
+      "required: true,"
+    ],
+    [
+      "uppercase: true,"
+    ],
+    [
+      "},"
+    ],
+    [
+      "description: String,"
+    ],
+    [
+      "managerId: {"
+    ],
+    [
+      "type: Schema.Types.ObjectId,"
+    ],
+    [
+      "ref: \"User\","
+    ],
+    [
+      "},"
+    ],
+    [
+      "memberIds: ["
+    ],
+    [
+      "{"
+    ],
+    [
+      "type: Schema.Types.ObjectId,"
+    ],
+    [
+      "ref: \"User\","
+    ],
+    [
+      "},"
+    ],
+    [
+      "],"
+    ],
+    [
+      "skills: [String],"
+    ],
+    [
+      "maximumTicketCapacity: {"
+    ],
+    [
+      "type: Number,"
+    ],
+    [
+      "default: 50,"
+    ],
+    [
+      "},"
+    ],
+    [
+      "emailAddress: String,"
+    ],
+    [
+      "status: {"
+    ],
+    [
+      "type: String,"
+    ],
+    [
+      "enum: [\"ACTIVE\", \"INACTIVE\"],"
+    ],
+    [
+      "default: \"ACTIVE\","
+    ],
+    [
+      "},"
+    ],
+    [
+      "},"
+    ],
+    [
+      "baseSchemaOptions,"
+    ],
+    [
+      ");"
+    ],
+    [
+      "supportTeamSchema.index("
+    ],
+    [
+      "{"
+    ],
+    [
+      "tenantId: 1,"
+    ],
+    [
+      "code: 1,"
+    ],
+    [
+      "},"
+    ],
+    [
+      "{"
+    ],
+    [
+      "unique: true,"
+    ],
+    [
+      "},"
+    ],
+    [
+      ");"
+    ],
+    [
+      "export const SupportTeamModel = model(\"SupportTeam\", supportTeamSchema);"
+    ]
+  ]
+}

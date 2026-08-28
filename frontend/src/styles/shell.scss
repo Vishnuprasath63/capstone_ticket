@@ -1,0 +1,60 @@
+// src/styles/shell.scss
+//
+// Shell-specific style overrides.
+// Keep this file small - Bootstrap handles everything else.
+
+// Brand colour tokens
+$primary:   #1e40af;
+$secondary: #475569;
+
+// Bootstrap import (variables must be set before this)
+@import "bootstrap/scss/bootstrap";
+
+// Sidebar transitions
+.shell-sidebar {
+  transition: width 0.2s ease;
+  overflow: hidden;
+}
+
+// Sidebar nav link hover state
+.shell-nav-link {
+  &:hover {
+    background-color: rgba(255, 255, 255, 0.08);
+    border-radius: 0.375rem;
+    color: #fff !important;
+    text-decoration: none;
+  }
+}
+
+// Top bar height variable
+:root {
+  --shell-topbar-height: 56px;
+}
+
+// Topbar: never clip badge / avatar near the edge
+.shell-topbar {
+  overflow: visible !important;
+
+  > .container-fluid,
+  > .d-flex {
+    width: 100%;
+  }
+
+  .btn-link.lh-1,
+  .nav-link.lh-1 {
+    line-height: 1 !important;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+}
+
+// ── Make the sidebar scroll independently ───────────────────────────────────
+.overflow-y-auto {
+  overflow-y: auto;
+}
+
+// ── Dashed border utility (used in placeholder cards) ───────────────────────
+.border-dashed {
+  border-style: dashed !important;
+}
