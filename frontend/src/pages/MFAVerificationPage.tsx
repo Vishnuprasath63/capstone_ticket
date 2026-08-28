@@ -67,7 +67,7 @@ const MFAVerificationPage: React.FC = () => {
 
     if (ok) {
       // trustDevice would be sent to the API in production
-      navigate('/tickets');
+      navigate('/users/list');
     } else {
       if (mode === 'otp') {
         // Simulate expired OTP for demo when code is '000000'
@@ -251,9 +251,6 @@ const MFAVerificationPage: React.FC = () => {
             </Button>
           </div>
 
-          <Alert variant="info" className="mt-3 py-2 px-3 text-center" style={{ fontSize: '0.78rem', borderRadius: 8 }}>
-            Demo OTP: <code>123456</code>
-          </Alert>
         </Card.Body>
       </Card>
     </div>
